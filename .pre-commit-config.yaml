@@ -1,0 +1,48 @@
+# Checks run by prek (https://github.com/j178/prek), also compatible with pre-commit.
+# Install once: prek install
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=500]
+      - id: mixed-line-ending
+        args: [--fix=lf]
+
+  - repo: local
+    hooks:
+      - id: no-coauthors
+        name: reject co-author trailers
+        entry: scripts/hooks/no-coauthors.sh
+        language: script
+        stages: [commit-msg]
+
+      - id: typecheck
+        name: typecheck (tsc)
+        entry: npx tsc --noEmit -p .
+        language: system
+        files: \.(ts|json)$
+        pass_filenames: false
+
+      - id: levels-up-to-date
+        name: preset levels regenerated after preset edits
+        entry: scripts/hooks/levels-fresh.sh
+        language: script
+        files: ^src/(presets|core)/
+        pass_filenames: false
+
+      - id: tests
+        name: tests (vitest)
+        entry: npx vitest run
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
