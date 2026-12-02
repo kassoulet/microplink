@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>plinksynth</title>
+    <meta name="description" content="Music as code: drums, basses, leads, pads and keys, plus a tiny text sequencer. Play every preset and demo in your browser." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>plinksynth</h1>
+      <p class="tag">Music as code. Every sound below is a few readable numbers, synthesized live in your browser. No samples.</p>
+    </header>
+
+    <section id="songs">
+      <h2>Demo songs</h2>
+      <div class="songs" id="song-list"></div>
+    </section>
+
+    <section id="play">
+      <h2>Presets <span class="hint">click to hear · pick one, then play it with your keyboard (A W S E D F T G Y H U J K, Z/X octave)</span></h2>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="grid"></div>
+      <div class="keys-wrap">
+        <div class="now">Playing: <b id="current">keys-ep</b> · octave <b id="octave">4</b></div>
+        <div class="piano" id="piano"></div>
+      </div>
+    </section>
+
+    <section id="editor">
+      <h2>Song editor <span class="hint">a JS object; patterns are text. Ctrl+Enter plays.</span></h2>
+      <div class="ed-bar">
+        <select id="ed-load"></select>
+        <button id="ed-play" class="primary">▶ Play</button>
+        <button id="ed-loop">⟳ Loop</button>
+        <button id="ed-stop">■ Stop</button>
+        <button id="ed-wav">⬇ WAV</button>
+        <span id="ed-status" class="status"></span>
+      </div>
+      <textarea id="ed-text" spellcheck="false"></textarea>
+      <details class="syntax">
+        <summary>Pattern syntax</summary>
+        <pre>
+"x...x...x...x..."       drum string: x hit, X accent, o ghost, . rest (one char per step)
+"C4 - E4 . G4 . C5 -"    notes, one token per step; - holds the previous note
+"A3:m7 - - - F3:maj7"    chords (root:quality, /1 /2 inversions): maj m 7 maj7 m7 9 m9 sus2 sus4 dim aug 6 ...
+"C4+E4+G4"               several notes at once
+"C2! C2? C2~ C2*3"       ! accent, ? ghost, ~ slide into next (mono patches), *3 ratchet
+["bar one", "bar two"]   an array plays its patterns in order, then loops
+Track: patch, notes, div (steps per beat), octave, transpose, gain, pan, verb, delay,
+       chorus [rate, depth ms, mix], duck (sidechain), strum, human [time, vel], gate, start
+Song:  bpm, div, swing, bars, transpose, verb [size, damp], delay [beats, feedback, tone],
+       sidechain { track, release }, lofi { wow, flutter, crackle, hiss, tone, bits, rate }, drive, loop</pre
+        >
+      </details>
+    </section>
+
+    <footer>
+      <a href="https://github.com/maximilianfeix/plinkfx">inspired by plinkfx</a> · presets CC0 · engine MIT
+    </footer>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

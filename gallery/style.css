@@ -1,0 +1,240 @@
+:root {
+  --bg: #f6f4ef;
+  --card: #ffffff;
+  --ink: #1d1b18;
+  --dim: #6b665d;
+  --line: #e3ded3;
+  --accent: #e4572e;
+  --drums: #e4572e;
+  --bass: #3a7d44;
+  --lead: #2e6fe4;
+  --pad: #8a4fd8;
+  --keys: #c98a12;
+  --fx: #12a3a3;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15140f;
+    --card: #1f1d18;
+    --ink: #f1ede4;
+    --dim: #a19a8c;
+    --line: #34302a;
+    color-scheme: dark;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: 24px 16px 64px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+h1 {
+  font-size: 40px;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 20px;
+  margin: 36px 0 12px;
+}
+.tag,
+.hint {
+  color: var(--dim);
+}
+.hint {
+  font-size: 13px;
+  font-weight: 400;
+  margin-left: 8px;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--dim);
+}
+button.primary,
+.filters button.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.songs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 10px;
+}
+.song {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 2px 12px;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+}
+.song button {
+  grid-row: span 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  padding: 0;
+}
+.song span {
+  color: var(--dim);
+  font-size: 13px;
+}
+.song .bar {
+  grid-column: 1 / -1;
+  height: 3px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.song .fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  padding: 10px 12px;
+  border-left: 4px solid var(--c, var(--accent));
+}
+.tile span {
+  font-size: 13px;
+  color: var(--dim);
+}
+.tile i {
+  font-size: 11px;
+  font-style: normal;
+  color: var(--c);
+}
+.tile.on {
+  outline: 2px solid var(--c);
+}
+.cat-drums { --c: var(--drums); }
+.cat-bass { --c: var(--bass); }
+.cat-lead { --c: var(--lead); }
+.cat-pad { --c: var(--pad); }
+.cat-keys { --c: var(--keys); }
+.cat-fx { --c: var(--fx); }
+.keys-wrap {
+  margin-top: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+}
+.now {
+  margin-bottom: 8px;
+  color: var(--dim);
+}
+.now b {
+  color: var(--ink);
+}
+.piano {
+  display: flex;
+  height: 110px;
+  user-select: none;
+}
+.key {
+  flex: 1;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: #999;
+  border-radius: 0 0 6px 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.key.black {
+  background: #222;
+  color: #888;
+  flex: 0.7;
+  height: 65%;
+  margin: 0 -1.5%;
+  z-index: 1;
+}
+.key.down {
+  background: var(--accent);
+  color: #fff;
+}
+.ed-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+select {
+  font: inherit;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: inherit;
+}
+.status {
+  color: var(--dim);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+textarea {
+  width: 100%;
+  min-height: 420px;
+  font: 13px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  tab-size: 2;
+}
+.syntax pre {
+  font-size: 12px;
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+}
+footer {
+  margin-top: 48px;
+  color: var(--dim);
+  font-size: 13px;
+}
+footer a {
+  color: inherit;
+}
