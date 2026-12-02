@@ -20,8 +20,10 @@ export interface Segment {
   vel: number;
 }
 
-const lfoAt = (l: Lfo, t: number, sh: () => number, st: { k: number; v: number }) => {
-  const p = (t * l.rate) % 1,
+/** LFO value at voice time `t`; `rate` in Hz, `t0` the voice's start on the song clock (synced LFOs only). */
+const lfoAt = (l: Lfo, t: number, rate: number, t0: number, sh: () => number, st: { k: number; v: number }) => {
+  const ph = (t0 + t) * rate,
+    p = ph - Math.floor(ph),
     fade = l.delay ? Math.min(t / l.delay, 1) : 1;
   let v: number;
   switch (l.wave) {
@@ -35,7 +37,7 @@ const lfoAt = (l: Lfo, t: number, sh: () => number, st: { k: number; v: number }
       v = 1 - 2 * p;
       break;
     case "sh": {
-      const k = Math.floor(t * l.rate);
+      const k = Math.floor(ph);
       if (k != st.k) (st.k = k), (st.v = sh() * 2 - 1);
       v = st.v;
       break;
@@ -283,7 +285,15 @@ function shape(b: Float64Array, i0: number, i1: number, drive: number) {
  * Render a voice. `segs` must start at t = 0; later segments glide (mono legato).
  * `gate` is when the key is released, voice-relative. Returns the samples (length from voiceLength).
  */
-export function renderVoice(p: Patch, segs: Segment[], gate: number, sr: number, seed: number): Float32Array {
+export function renderVoice(
+  p: Patch,
+  segs: Segment[],
+  gate: number,
+  sr: number,
+  seed: number,
+  /** Song tempo and the voice's start time, for tempo-synced LFOs. */
+  clock: { bpm: number; t0: number } = { bpm: 120, t0: 0 },
+): Float32Array {
   const amp = p.amp || AMP,
     G = p.oneShot ? oneShotGate(p) : gate,
     n = Math.max(1, Math.ceil(voiceLength(p, gate) * sr)),
@@ -296,6 +306,8 @@ export function renderVoice(p: Patch, segs: Segment[], gate: number, sr: number,
     glideDec = p.glide ? Math.exp((-3 * CR) / (p.glide * sr)) : 0,
     lfo = p.lfo,
     lst = { k: -1, v: 0 },
+    lfoRate = p.lfo?.sync ? clock.bpm / 60 / p.lfo.sync : (p.lfo?.rate ?? 5),
+    lfoT0 = p.lfo?.sync ? clock.t0 : 0,
     velAmp = p.velAmp ?? 0.7,
     F = p.filter,
     F2 = p.filter2,
@@ -360,7 +372,7 @@ export function renderVoice(p: Patch, segs: Segment[], gate: number, sr: number,
     const target = segs[si].midi;
     m = target + (m - target) * glideDec;
     vel += (velT - vel) * 0.3;
-    const lv = lfo ? lfoAt(lfo, t, r, lst) : 0,
+    const lv = lfo ? lfoAt(lfo, t, lfoRate, lfoT0, r, lst) : 0,
       baseMidi = m + drift + (lfo?.pitch ? lfo.pitch * lv : 0);
     blk.fill(0, 0, bn);
 

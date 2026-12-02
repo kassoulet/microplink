@@ -64,12 +64,12 @@ export default def("bass", {
     osc: [{ wave: "triangle" }, { wave: "sine", gain: 0.6 }, { wave: "saw", gain: 0.15 }],
     filter: { freq: 450, q: 1, env: 1.2, d: 0.08, s: 0 },
   }],
-  "bass-wobble": ["Wobble bass: LFO on a resonant filter", "dubstep", {
+  "bass-wobble": ["Wobble bass: resonant filter on a 1/8-note LFO (tempo-synced)", "dubstep", {
     note: "C2",
     amp: { a: 0.005, d: 0.1, s: 1, r: 0.06 },
     osc: [{ wave: "saw", voices: 3, detune: 20 }, { wave: "square", semi: -12, gain: 0.6 }],
     filter: { freq: 500, q: 5, lfo: 2.2 },
-    lfo: { rate: 3, wave: "sine" },
+    lfo: { sync: 0.5, wave: "sine" },
     drive: 1.5,
   }],
   "bass-synthwave": ["Fat 80s saw bass, filter pluck", "synthwave", {
@@ -77,5 +77,66 @@ export default def("bass", {
     amp: { a: 0.002, d: 0.2, s: 0.7, r: 0.06 },
     osc: [{ wave: "saw", voices: 2, detune: 12 }, { wave: "square", semi: -12, gain: 0.5 }],
     filter: { freq: 380, q: 2, env: 2.2, d: 0.18, s: 0.15, kt: 0.5 },
+  }],
+  "bass-house": ["House organ bass: round sine with a bright edge", "house deephouse", {
+    note: "C2",
+    amp: { a: 0.002, d: 0.25, s: 0.6, r: 0.05 },
+    osc: [{ wave: "sine", fm: [1, 0.9, 0.12] }, { wave: "sine", semi: 12, gain: 0.35, env: { d: 0.15, s: 0.2 } }],
+    drive: 0.5,
+  }],
+  "bass-growl": ["Dubstep growl: FM bass through a resonant filter on a 1/16 LFO", "dubstep riddim", {
+    note: "F1",
+    amp: { a: 0.004, d: 0.1, s: 1, r: 0.05 },
+    osc: [{ wave: "saw", voices: 2, detune: 18, fm: [2, 2.5, 0] }, { wave: "square", semi: -12, gain: 0.5 }],
+    filter: { freq: 350, q: 7, lfo: 2.6 },
+    lfo: { sync: 0.25, wave: "triangle" },
+    drive: 3,
+  }],
+  "bass-808-slide": ["808 that glides: mark notes with ~ to slide", "trap drill", {
+    note: "C2", mono: true, glide: 0.09,
+    amp: { a: 0.002, d: 1.4, s: 0.55, r: 0.15, curve: 2 },
+    osc: [{ wave: "sine", drop: [12, 0.03] }, { wave: "triangle", gain: 0.15 }],
+    drive: 2,
+  }],
+  "bass-808-dist": ["Blown-out 808 for phonk", "phonk memphis trap", {
+    note: "C2",
+    amp: { a: 0.002, d: 1.2, s: 0.4, r: 0.12, curve: 2 },
+    osc: [{ wave: "sine", drop: [14, 0.03] }],
+    drive: 6,
+    filter: { freq: 2500, q: 0.8 },
+  }],
+  "bass-dx": ["DX7-style FM bass: bright knock, solid body", "synthpop 80s", {
+    note: "C2",
+    amp: { a: 0.002, d: 0.35, s: 0.5, r: 0.06 },
+    osc: [{ wave: "sine", fm: [1, 4.5, 0.2] }, { wave: "sine", fm: [3, 1.5, 0.08], gain: 0.4 }],
+  }],
+  "bass-slap": ["Slap bass: thumb pop and a funky body", "disco funk", {
+    note: "C2",
+    amp: { a: 0.001, d: 0.5, s: 0.3, r: 0.05 },
+    osc: [
+      { wave: "saw" },
+      { wave: "square", semi: 12, gain: 0.25, env: { d: 0.05, s: 0 } },
+      { wave: "noise", gain: 0.3, env: { d: 0.01, s: 0 }, filter: { type: "bp", freq: 2500 } },
+    ],
+    filter: { freq: 450, q: 2, env: 3.5, d: 0.07, s: 0.15, kt: 0.5, vel: 0.8 },
+  }],
+  "bass-fretless": ["Fretless bass: singing, slides between notes (~)", "vaporwave citypop jazz", {
+    note: "C2", mono: true, glide: 0.12, drift: 4,
+    amp: { a: 0.01, d: 0.4, s: 0.6, r: 0.1 },
+    osc: [{ wave: "sine" }, { wave: "triangle", gain: 0.5 }, { wave: "saw", gain: 0.12 }],
+    filter: { freq: 800, q: 1.2, env: 1, d: 0.2, s: 0.4, kt: 0.5 },
+    lfo: { rate: 5, pitch: 0.12, delay: 0.3 },
+  }],
+  "bass-upright": ["Upright bass: plucked, woody, short sustain", "jazz bossa", {
+    note: "C2", drift: 3,
+    amp: { a: 0.002, d: 0.9, s: 0, r: 0.08, curve: 2.5 },
+    osc: [{ wave: "pluck", damp: 0.994, blend: 0.5 }, { wave: "sine", gain: 0.6, env: { d: 0.5, s: 0 } }],
+    filter: { freq: 650, q: 1, kt: 0.5 },
+  }],
+  "bass-dub": ["Deep dub bass: round and heavy", "reggae dub", {
+    note: "C2", drift: 3,
+    amp: { a: 0.01, d: 0.3, s: 0.85, r: 0.1 },
+    osc: [{ wave: "sine" }, { wave: "triangle", gain: 0.4 }],
+    filter: { freq: 320, q: 1.2 },
   }],
 });

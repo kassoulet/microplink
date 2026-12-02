@@ -92,6 +92,20 @@ button.primary,
   border-radius: 50%;
   padding: 0;
 }
+.songs h3.group {
+  grid-column: 1 / -1;
+  margin: 12px 0 0;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+.song .roles {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  color: var(--dim);
+  opacity: 0.8;
+}
 .song span {
   color: var(--dim);
   font-size: 13px;

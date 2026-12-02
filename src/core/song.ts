@@ -9,7 +9,11 @@ import type { NoteEvent, Patch, RenderOptions, Song, Stereo, Track } from "./typ
 export type Resolve = (name: string) => Patch;
 
 const noResolve: Resolve = (n) => {
-  throw new Error(`plinksynth: no patch called "${n}" (import from "plinksynth" for presets, or pass a Patch object)`);
+  throw new Error(
+    n.startsWith("@")
+      ? `plinksynth: "${n}" is a kit role: import from "plinksynth" (not "plinksynth/core") and set the song's kit`
+      : `plinksynth: no patch called "${n}" (import from "plinksynth" for presets, or pass a Patch object)`,
+  );
 };
 
 /** Render a single note of a patch: renderNote(bass, "C2", 0.5). */
@@ -158,9 +162,11 @@ function* songJob(song: Song, opts: RenderOptions, resolve: Resolve): Generator<
 
   // Sidechain envelope from the trigger track's note times.
   let duck: Float32Array | undefined;
-  if (song.sidechain && song.tracks[song.sidechain.track]) {
-    const i = song.sidechain.track,
-      rel = song.sidechain.release ?? 0.25,
+  const sc = song.sidechain,
+    scTrack = sc ? (typeof sc.track == "number" ? sc.track : song.tracks.findIndex((t) => t.patch == sc.track)) : -1;
+  if (sc && song.tracks[scTrack]) {
+    const i = scTrack,
+      rel = sc.release ?? 0.25,
       hits = trackEvents(song, song.tracks[i], patches[i], bodySec, seed + i).map((e) => e.t);
     duck = new Float32Array(n);
     const atk = Math.round(sr * 0.004);
@@ -187,8 +193,9 @@ function* songJob(song: Song, opts: RenderOptions, resolve: Resolve): Generator<
       const v = list[vi];
       // Identical drum hits reuse renders; 4 takes rotate so repeats are not bit-identical.
       const take = vi % 4,
-        key = v.segs.length == 1 ? `${v.segs[0].midi}|${v.segs[0].vel.toFixed(3)}|${v.gate.toFixed(4)}|${take}` : "",
-        buf = (key && cache.get(key)) || renderVoice(p, v.segs, v.gate, sr, seed * 131 + ti * 17 + take);
+        // A synced LFO depends on where the note falls on the song clock, so those are not reused.
+        key = v.segs.length == 1 && !p.lfo?.sync ? `${v.segs[0].midi}|${v.segs[0].vel.toFixed(3)}|${v.gate.toFixed(4)}|${take}` : "",
+        buf = (key && cache.get(key)) || renderVoice(p, v.segs, v.gate, sr, seed * 131 + ti * 17 + take, { bpm: song.bpm || 120, t0: v.t });
       if (key) cache.set(key, buf);
       const s0 = Math.round(v.t * sr);
       for (let i = 0; i < buf.length && s0 + i < n; i++) x[s0 + i] += buf[i];
@@ -196,7 +203,7 @@ function* songJob(song: Song, opts: RenderOptions, resolve: Resolve): Generator<
     }
     // One pass: gain, ducking, sends, then pan (or chorus) into the stereo mix.
     const g = tr.gain ?? 1,
-      dk = duck && tr.duck && song.sidechain!.track != ti ? tr.duck : 0,
+      dk = duck && tr.duck && scTrack != ti ? tr.duck : 0,
       vs = tr.verb ?? p.send?.verb ?? 0,
       ds = tr.delay ?? p.send?.delay ?? 0,
       pan = Math.min(Math.max(tr.pan || 0, -1), 1),

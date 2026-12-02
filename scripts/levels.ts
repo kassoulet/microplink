@@ -11,7 +11,7 @@ const target = (p: Preset): number => {
   const n = p.name;
   if (p.cat == "drums") {
     if (n.startsWith("kick")) return -8;
-    if (n.startsWith("snare-rim") || n == "clave") return -16;
+    if (n.startsWith("snare-rim") || n == "clave" || n.includes("ghost")) return -16;
     if (n.startsWith("snare") || n == "clap") return -11;
     if (n.startsWith("hat") || n == "shaker") return -19;
     if (n == "ride" || n == "crash") return -18;

@@ -188,4 +188,107 @@ export default def("drums", {
     amp: { a: 0.0005, d: 0.25, s: 0, curve: 2 },
     osc: [{ wave: "crunch", semi: 24 }],
   }],
+  // ---- dance
+  "hat-shuffle": ["House hat: a touch longer and brighter, for shuffled offbeats", "house disco", {
+    oneShot: true,
+    amp: { a: 0.001, d: 0.09, s: 0, curve: 3.5 },
+    osc: [{ wave: "metal", fixed: 430 }, { wave: "noise", gain: 0.4 }],
+    filter: { type: "hp", freq: 8000, q: 0.9 },
+  }],
+  "kick-dnb": ["Tight drum & bass kick, short and punchy", "dnb breakbeat", {
+    note: "C2", oneShot: true,
+    amp: { a: 0.001, d: 0.26, s: 0, curve: 2.5 },
+    osc: [
+      { wave: "sine", drop: [30, 0.018] },
+      { wave: "noise", gain: 0.5, env: { a: 0.0005, d: 0.006, s: 0 }, filter: { type: "bp", freq: 4000, q: 0.8 } },
+    ],
+    drive: 1.5,
+  }],
+  "snare-dnb": ["Cracky drum & bass snare with a tight body", "dnb breakbeat jungle", {
+    oneShot: true,
+    amp: { a: 0.0005, d: 0.2, s: 0 },
+    osc: [
+      { wave: "triangle", fixed: 230, drop: [12, 0.01], gain: 0.9, env: { d: 0.07, s: 0 } },
+      { wave: "noise", env: { d: 0.18, s: 0, curve: 4 }, filter: { type: "bp", freq: 3500, q: 0.7 } },
+    ],
+    filter: { type: "hp", freq: 180 },
+    drive: 1.2,
+  }],
+  "snare-ghost": ["Ghost snare: soft short taps between the backbeats", "dnb funk jazz", {
+    oneShot: true,
+    amp: { a: 0.001, d: 0.07, s: 0, curve: 3 },
+    osc: [{ wave: "noise", filter: { type: "bp", freq: 3000, q: 0.8 } }, { wave: "triangle", fixed: 220, gain: 0.5, env: { d: 0.03, s: 0 } }],
+  }],
+  // ---- hip-hop
+  "hat-trap": ["Crisp trap hat, made for rolls (x*3, x*4)", "trap phonk drill", {
+    oneShot: true,
+    amp: { a: 0.0005, d: 0.035, s: 0, curve: 5 },
+    osc: [{ wave: "metal", fixed: 460 }, { wave: "noise", gain: 0.25 }],
+    filter: { type: "hp", freq: 8500, q: 1 },
+  }],
+  "snare-trap": ["Trap snare: clap-layered crack with a short tail", "trap phonk", {
+    oneShot: true,
+    amp: { a: 0.0005, d: 0.3, s: 0, curve: 1.5 },
+    osc: [
+      { wave: "triangle", fixed: 200, drop: [7, 0.015], gain: 0.7, env: { d: 0.09, s: 0 } },
+      { wave: "noise", env: { a: 0.0005, d: 0.01, s: 0 }, filter: { type: "bp", freq: 1800, q: 1.2 } },
+      { wave: "noise", at: 0.009, env: { a: 0.0005, d: 0.01, s: 0 }, filter: { type: "bp", freq: 1800, q: 1.2 } },
+      { wave: "noise", at: 0.018, gain: 0.9, env: { a: 0.001, d: 0.25, s: 0, curve: 4 }, filter: { type: "bp", freq: 2200, q: 0.7 } },
+    ],
+    drive: 0.6,
+  }],
+  "cowbell-phonk": ["Distorted 808 cowbell, tunable: Memphis/phonk melodies", "phonk memphis", {
+    note: "C#5", oneShot: true,
+    amp: { a: 0.001, d: 0.45, s: 0, curve: 3 },
+    osc: [{ wave: "square" }, { wave: "square", semi: 6.8 }],
+    filter: { type: "bp", freq: 480, q: 1.5, kt: 1 },
+    drive: 3,
+  }],
+  // ---- retro
+  "snare-gated": ["80s gated-reverb snare: huge, then cut", "synthpop 80s vaporwave", {
+    oneShot: true,
+    amp: { a: 0.001, d: 0.34, s: 0, curve: 0.35 },
+    osc: [
+      { wave: "triangle", fixed: 190, drop: [7, 0.015], gain: 0.8, env: { d: 0.1, s: 0 } },
+      { wave: "noise", env: { d: 0.15, s: 0, curve: 3 }, filter: { type: "bp", freq: 4000, q: 0.6 } },
+      // The "room": a dense noise body held flat, cut by the gate (the amp curve).
+      { wave: "pink", gain: 0.9, env: { a: 0.006, d: 0.34, s: 0, curve: 0.4 }, filter: { type: "bp", freq: 1600, q: 0.5 } },
+    ],
+  }],
+  "hat-disco": ["Disco open hat: sizzling offbeat", "disco funk house", {
+    oneShot: true,
+    amp: { a: 0.002, d: 0.2, s: 0, curve: 2.5 },
+    osc: [{ wave: "metal", fixed: 410 }, { wave: "noise", gain: 0.5 }],
+    filter: { type: "hp", freq: 7000, q: 0.7 },
+  }],
+  // ---- acoustic / soundtrack
+  "snare-brush": ["Brush on snare: soft swish", "jazz bossa", {
+    oneShot: true,
+    amp: { a: 0.015, d: 0.25, s: 0, curve: 2 },
+    osc: [{ wave: "noise", filter: { type: "bp", freq: 4500, q: 0.6 } }, { wave: "triangle", fixed: 210, gain: 0.25, env: { d: 0.04, s: 0 } }],
+  }],
+  "kick-jazz": ["Soft round jazz kick (feathered)", "jazz bossa", {
+    note: "A1", oneShot: true,
+    amp: { a: 0.002, d: 0.3, s: 0, curve: 2.5 },
+    osc: [{ wave: "sine", drop: [8, 0.03] }, { wave: "noise", gain: 0.1, env: { d: 0.02, s: 0 }, filter: { freq: 600 } }],
+    filter: { freq: 700 },
+  }],
+  timpani: ["Timpani: tuned orchestral drum (write notes to tune)", "cinematic orchestral game", {
+    note: "D2", oneShot: true,
+    amp: { a: 0.002, d: 2, s: 0, curve: 3 },
+    osc: [
+      { wave: "modal", modes: [1, 1.5, 1.99, 2.44, 2.98], ring_t: 1.6, drop: [1, 0.08] },
+      { wave: "brown", gain: 0.6, env: { d: 0.15, s: 0 }, filter: { freq: 500 } },
+    ],
+    send: { verb: 0.4 },
+  }],
+  "snare-march": ["Marching snare: crisp rattle for rolls and fills", "orchestral game cinematic", {
+    oneShot: true,
+    amp: { a: 0.0005, d: 0.2, s: 0, curve: 2.5 },
+    osc: [
+      { wave: "triangle", fixed: 240, drop: [5, 0.01], gain: 0.6, env: { d: 0.06, s: 0 } },
+      { wave: "noise", env: { d: 0.19, s: 0, curve: 3 }, filter: { type: "bp", freq: 5500, q: 0.6 } },
+    ],
+    send: { verb: 0.2 },
+  }],
 });

@@ -10,14 +10,18 @@
  */
 import * as core from "./core/index.ts";
 import type { Patch, RenderOptions, Song } from "./core/types.ts";
+import type { Kit } from "./kits/index.ts";
 import { PRESETS, presets } from "./presets/index.ts";
 import { DEMOS, demos } from "./songs/index.ts";
+import { applyKit, kits } from "./kits/index.ts";
 
 export * from "./core/index.ts";
 export { PRESETS, presets, CATEGORIES } from "./presets/index.ts";
 export type { Preset, Category } from "./presets/index.ts";
 export { DEMOS, demos, rest, times, hold } from "./songs/index.ts";
 export type { Demo } from "./songs/index.ts";
+export { KITS, kits, applyKit } from "./kits/index.ts";
+export type { Kit, Role } from "./kits/index.ts";
 
 // Edit distance, for "did you mean" on typos.
 const dist = (a: string, b: string) => {
@@ -41,6 +45,7 @@ const suggest = (name: string, all: string[]) => {
 /** A preset by name ("bass-acid"). */
 export function patch(name: string): Patch {
   const p = presets[name];
+  if (!p && name.startsWith("@")) throw new Error(`plinksynth: "${name}" is a kit role: set the song's kit, e.g. { kit: "techno", tracks: [...] }`);
   if (!p) throw new Error(`plinksynth: no preset called "${name}"${suggest(name, Object.keys(presets))}`);
   return p;
 }
@@ -52,8 +57,18 @@ export function song(name: string): Song {
   return s;
 }
 
+/** A style kit by name ("trap"): its roles, tempo and effect defaults. */
+export function kit(name: string): Kit {
+  const k = kits[name];
+  if (!k) throw new Error(`plinksynth: no kit called "${name}"${suggest(name, Object.keys(kits))}`);
+  return k;
+}
+
+/** A song with its kit applied (`@role` patches resolved, kit defaults filled in). Songs without a kit pass through. */
+export const withKit = (s: Song): Song => (s.kit ? applyKit(s, kit(s.kit)) : s);
+
 const P = (p: Patch | string) => (typeof p == "string" ? patch(p) : p),
-  S = (s: Song | string) => (typeof s == "string" ? song(s) : s);
+  S = (s: Song | string) => withKit(typeof s == "string" ? song(s) : s);
 
 /** Render a song (object or demo name) to stereo; track patches may be preset names. */
 export const renderSong = (s: Song | string, o?: RenderOptions) => core.renderSong(S(s), o, patch);

@@ -111,8 +111,13 @@ export interface Osc {
 }
 
 export interface Lfo {
-  /** Rate in Hz. */
-  rate: number;
+  /** Rate in Hz. Default 5. */
+  rate?: number;
+  /**
+   * Tempo sync: the LFO period in beats (0.5 = 1/8 note, 0.25 = 1/16, 1/3 = 1/8 triplet). Overrides `rate`.
+   * Synced LFOs run on the song clock, so wobbles and gates line up across notes.
+   */
+  sync?: number;
   /** Shape. Default "sine". "sh" = random sample & hold. */
   wave?: "sine" | "triangle" | "square" | "saw" | "sh";
   /** Seconds before the LFO fades in (delayed vibrato). */
@@ -245,12 +250,21 @@ export interface Song {
   /** Global transpose in semitones. */
   transpose?: number;
   tracks: Track[];
+  /**
+   * A style kit ("trap", "house", ...): tracks can then use `@kick`, `@bass`, `@chords` ... as patches, and
+   * bpm, swing and effects default to the kit's. Resolved by the full "plinksynth" package, not by core.
+   */
+  kit?: string;
   /** Reverb: [size 0..1, damping 0..1]. Default [0.6, 0.5]. */
   verb?: [number, number];
   /** Ping-pong delay: [time in beats, feedback 0..0.95, tone Hz]. Default [0.75, 0.4, 3000]. */
   delay?: [number, number, number?];
-  /** Sidechain: index of the trigger track and the release time in seconds. */
-  sidechain?: { track: number; release?: number };
+  /** Sidechain: the trigger track and the release time in seconds. */
+  sidechain?: {
+    /** The trigger track: its index, or its patch name (the first track using it), e.g. "kick-909" or "@kick" with a kit. */
+    track: number | string;
+    release?: number;
+  };
   /** Master tape/vinyl colour. */
   lofi?: Lofi;
   /** Master drive. */

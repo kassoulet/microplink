@@ -62,4 +62,19 @@ export default def("pad", {
     ],
     send: { verb: 0.6 },
   }],
+  "pad-gated": ["Trance gate: a supersaw pad chopped in 1/16 notes (tempo-synced)", "trance edm", {
+    amp: { a: 0.01, d: 0.1, s: 1, r: 0.15 },
+    osc: [{ wave: "saw", voices: 5, detune: 25 }, { wave: "saw", semi: 12, voices: 3, detune: 20, gain: 0.4 }],
+    filter: { freq: 4000, q: 0.8 },
+    lfo: { sync: 0.25, wave: "square", amp: 1 },
+    send: { delay: 0.2, verb: 0.2 },
+  }],
+  "strings-legato": ["Legato string section: warm, slow bow, orchestral", "cinematic orchestral game", {
+    amp: { a: 0.25, d: 0.5, s: 0.9, r: 0.6, curve: 2 },
+    osc: [{ wave: "saw", voices: 7, detune: 22 }],
+    filter: { freq: 2500, q: 0.7, kt: 0.3 },
+    filter2: { type: "hp", freq: 200 },
+    lfo: { rate: 5, pitch: 0.08, delay: 0.4 },
+    send: { verb: 0.4 },
+  }],
 });

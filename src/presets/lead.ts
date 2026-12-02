@@ -60,4 +60,17 @@ export default def("lead", {
     filter: { freq: 600, q: 7, env: 2.5, d: 0.2, s: 0.2, vel: 1 },
     drive: 0.8,
   }],
+  "lead-brass": ["80s synth brass: filter swells on each note", "synthpop 80s synthwave", {
+    amp: { a: 0.03, d: 0.2, s: 0.85, r: 0.12 },
+    osc: [{ wave: "saw", cents: -6 }, { wave: "saw", cents: 6 }],
+    filter: { freq: 500, q: 1, env: 2, a: 0.06, d: 0.3, s: 0.6, kt: 0.5 },
+    lfo: { rate: 5, pitch: 0.1, delay: 0.4 },
+  }],
+  "brass-section": ["Brass section: slow-blooming ensemble, heroic", "cinematic orchestral game", {
+    amp: { a: 0.06, d: 0.3, s: 0.9, r: 0.2 },
+    osc: [{ wave: "saw", voices: 3, detune: 18 }, { wave: "saw", semi: -12, voices: 2, detune: 12, gain: 0.5 }],
+    filter: { freq: 450, q: 0.9, env: 2.2, a: 0.12, d: 0.4, s: 0.5, kt: 0.5, vel: 0.8 },
+    lfo: { rate: 5, pitch: 0.08, delay: 0.5 },
+    send: { verb: 0.3 },
+  }],
 });

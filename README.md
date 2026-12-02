@@ -1,6 +1,6 @@
 # plinksynth
 
-**Music as code.** Drums, basses, leads, pads and keys for chiptune, lofi, techno, synthwave and ambient,
+**Music as code.** Drums, basses, leads, pads and keys for 18 styles, from chiptune, lofi and techno to trap, disco, jazz and cinematic,
 plus a tiny text sequencer. Every instrument is a few readable numbers; every song is a few lines of
 patterns. Deterministic synthesis, no samples, no audio files. It renders in the browser (Web Audio) or to WAV
 from Node.
@@ -10,7 +10,7 @@ The sibling of [plinkfx](https://github.com/maximilianfeix/plinkfx) (game sound 
 ```js
 import { playSong, playNote } from "plinksynth";
 
-playSong("lofi", { loop: true }); // one of the demo songs
+playSong("lofi", { loop: true }); // one of the 18 demo songs
 playNote("bass-acid", "C2", { dur: 0.25 });
 ```
 
@@ -34,15 +34,57 @@ playSong({
 
 | Category | Presets | |
 |---|---:|---|
-| Drums & percussion | 25 | `kick-808` `kick-909` `kick-techno` `kick-lofi` `kick-chip` `snare-808` `snare-909` `snare-lofi` `snare-chip` `snare-rim` `clap` `hat-closed` `hat-open` `hat-lofi` `hat-chip` `shaker` `ride` `crash` `tom-low` `tom-mid` `tom-high` `cowbell` `clave` `conga` `noise-chip` |
-| Bass | 12 | `bass-sub` `bass-acid` `bass-acid-square` `bass-reese` `bass-fm` `bass-chip` `bass-chip-pulse` `bass-pluck` `bass-808` `bass-lofi` `bass-wobble` `bass-synthwave` |
-| Leads | 10 | `lead-square` `lead-pulse` `lead-pulse-25` `lead-pwm` `lead-saw` `lead-supersaw` `lead-sync` `lead-whistle` `lead-fm` `lead-acid-sq` |
-| Pads | 8 | `pad-warm` `pad-strings` `pad-glass` `pad-choir` `pad-dark` `pad-chip` `pad-lofi` `pad-air` |
-| Keys & plucks | 12 | `keys-ep` `keys-piano` `keys-organ` `keys-bell` `keys-marimba` `keys-vibes` `keys-musicbox` `keys-pluck` `keys-guitar` `keys-stab` `keys-synth-pluck` `keys-chip-arp` |
+| Drums & percussion | 38 | `kick-808` `kick-909` `kick-techno` `kick-lofi` `kick-chip` `snare-808` `snare-909` `snare-lofi` `snare-chip` `snare-rim` `clap` `hat-closed` `hat-open` `hat-lofi` `hat-chip` `shaker` `ride` `crash` `tom-low` `tom-mid` `tom-high` `cowbell` `clave` `conga` `noise-chip` `hat-shuffle` `kick-dnb` `snare-dnb` `snare-ghost` `hat-trap` `snare-trap` `cowbell-phonk` `snare-gated` `hat-disco` `snare-brush` `kick-jazz` `timpani` `snare-march` |
+| Bass | 21 | `bass-sub` `bass-acid` `bass-acid-square` `bass-reese` `bass-fm` `bass-chip` `bass-chip-pulse` `bass-pluck` `bass-808` `bass-lofi` `bass-wobble` `bass-synthwave` `bass-house` `bass-growl` `bass-808-slide` `bass-808-dist` `bass-dx` `bass-slap` `bass-fretless` `bass-upright` `bass-dub` |
+| Leads | 12 | `lead-square` `lead-pulse` `lead-pulse-25` `lead-pwm` `lead-saw` `lead-supersaw` `lead-sync` `lead-whistle` `lead-fm` `lead-acid-sq` `lead-brass` `brass-section` |
+| Pads | 10 | `pad-warm` `pad-strings` `pad-glass` `pad-choir` `pad-dark` `pad-chip` `pad-lofi` `pad-air` `pad-gated` `strings-legato` |
+| Keys & plucks | 20 | `keys-ep` `keys-piano` `keys-organ` `keys-bell` `keys-marimba` `keys-vibes` `keys-musicbox` `keys-pluck` `keys-guitar` `keys-stab` `keys-synth-pluck` `keys-chip-arp` `keys-house-piano` `keys-trance-pluck` `keys-bell-pluck` `keys-ep-chorus` `keys-clav` `keys-skank` `strings-stab` `strings-pizz` |
 | FX & transitions | 5 | `riser` `downlifter` `impact` `laser-zap` `sweep-chip` |
 
-Demo songs: `chiptune`, `lofi`, `techno`, `ambient`, `synthwave` (see [src/songs/index.ts](src/songs/index.ts)).
 Presets are level-matched, so a fresh song mixes sensibly before you touch a gain.
+
+## Styles and kits
+
+18 styles, each with a demo song (`playSong("trap")`) and a **kit** of the same name: which preset plays
+each role, plus the style's tempo and effects. Write your own song in a style with `@role` patches:
+
+```js
+playSong({
+  kit: "trap", // 140 bpm, its 808, hats, snare, bells...
+  tracks: [
+    { patch: "@kick", notes: "x.......x.x....." },
+    { patch: "@snare", notes: "........x......." },
+    { patch: "@hat", notes: "x . x . x . x . x . x . x*3 . x ." },
+    { patch: "@bass", notes: "C2 - - - - - - . C2 - - Eb2~ G2 - - ." },
+  ],
+});
+```
+
+| Kit / demo | BPM | |
+|---|---:|---|
+| `chiptune` | 150 | 8-bit adventure loop: pulse melody, triangle bass, noise drums |
+| `lofi` | 78 | Lofi hip-hop: swung boom-bap, EP chords, music box, tape wobble and vinyl |
+| `techno` | 128 | Acid techno: 4/4 kick, 303 slides and accents, dub stabs, sidechain |
+| `ambient` | 70 | Ambient: slow pads, airy tones, bells through long delays |
+| `synthwave` | 100 | Synthwave: octave bass, strings, saw lead, 909 with a tom fill |
+| `house` | 122 | Deep house: shuffled hats, organ bass, piano stabs, pumping sidechain |
+| `trance` | 138 | Trance: rolling offbeat bass, gated supersaw pad, pluck arps, riser |
+| `dnb` | 174 | Drum & bass at 174: two-step break with ghosts, reese bass, dark pad |
+| `dubstep` | 140 | Dubstep: half-time drums, tempo-synced wobble answered by a growl |
+| `trap` | 140 | Trap: sliding 808, hat rolls, bell melody |
+| `phonk` | 130 | Phonk: Memphis cowbell melody over a blown-out 808 |
+| `synthpop` | 118 | 80s synthpop: gated snare, DX bass, strings, synth brass |
+| `disco` | 116 | Disco: octave slap bass, clav, string stabs, open hats |
+| `vaporwave` | 85 | Vaporwave / city pop: chorused EP, fretless slides, slowed tape |
+| `jazz` | 120 | Jazz: swung ride, brushes, walking upright bass, EP comping, vibes |
+| `reggae` | 75 | Reggae one-drop: rim and kick on 3, organ skank, dub bass and echo |
+| `cinematic` | 90 | Cinematic: strings, pizzicato, then brass, choir, timpani, impacts |
+| `game-battle` | 160 | Game battle theme: string ostinato, march snare, timpani, brass |
+
+Roles: `@kick` `@snare` `@clap` `@ghost` `@hat` `@hatOpen` `@perc` `@cymbal` `@bass` `@chords` `@keys` `@lead`
+`@arp` `@pad` `@fx` (each kit fills the ones that fit its style; `npx plinksynth kits` lists them). The song's own
+fields override the kit's (`bpm`, `swing`, `verb`, `lofi`...), and the sidechain can name a role:
+`sidechain: { track: "@kick" }`. The demos live in [src/songs/](src/songs/), the kits in [src/kits/index.ts](src/kits/index.ts).
 
 Hear everything: `npm run gallery -- --serve`, then open http://localhost:8137 (presets you can play with
 your computer keyboard, the demo songs, and a live song editor with WAV download).
@@ -71,6 +113,7 @@ Helpers for building pattern text: `rest(16)`, `times(4, "A4 C5 E5 A5")`, `hold(
 
 | Field | Default | |
 |---|---|---|
+| `kit` | | a style kit: `@role` patches and the kit's tempo and effects (see above) |
 | `bpm` | 120 | |
 | `div` | 4 | steps per beat (4 = 16ths) |
 | `swing` | 0 | 0..0.5, delays every odd step |
@@ -78,7 +121,7 @@ Helpers for building pattern text: `rest(16)`, `times(4, "A4 C5 E5 A5")`, `hold(
 | `transpose` | 0 | semitones, for the whole song |
 | `verb` | `[0.6, 0.5]` | reverb `[size, damping]` (tracks send to it) |
 | `delay` | `[0.75, 0.4, 3000]` | ping-pong delay `[time in beats, feedback, tone Hz]` |
-| `sidechain` | | `{ track: 0, release: 0.25 }`: tracks with `duck` pump to that track's hits |
+| `sidechain` | | `{ track: 0, release: 0.25 }`: tracks with `duck` pump to that track's hits (`track` may be an index, a patch name or `"@kick"`) |
 | `lofi` | | `{ wow, flutter, crackle, hiss, tone, bits, rate }` tape and vinyl on the master |
 | `drive` | 0 | master saturation |
 | `gain` | 0 | dB. Songs are normalised to about -14 dBFS RMS and limited at -1 dBFS |
@@ -114,7 +157,8 @@ playNote(acid, "C2");
   `drop` (pitch envelope, for kicks and zaps) `fm` `ring` `sync` `modes` `ring_t` `damp` `blend` `harmonics`, and its own
   `env`, `filter`, `drive` and start offset `at`.
 - **Per patch:** `amp` (ADSR), `filter` and `filter2` (`lp` `hp` `bp` `notch`, with envelope, key and velocity tracking
-  and LFO), `lfo` (`pitch` vibrato, `amp` tremolo, `pwm`, with `delay`), `glide`, `mono`, `oneShot` (drums: ignore
+  and LFO), `lfo` (`pitch` vibrato, `amp` tremolo, `pwm`, with `delay`; `rate` in Hz or `sync` in beats, e.g.
+  `sync: 0.25` for 1/16-note wobbles and trance gates locked to the song tempo), `glide`, `mono`, `oneShot` (drums: ignore
   note length), `drift` (analog/tape pitch wander), `bits`, `drive`, `gain`, `note` (the pitch `x` plays), and
   `send` (default reverb/delay sends).
 
@@ -145,6 +189,7 @@ The engine alone, without presets or demos: `import { renderSong, playNote } fro
 ```bash
 npx plinksynth list [bass]                       # presets (by category)
 npx plinksynth demos                             # demo songs
+npx plinksynth kits [trap]                       # style kits and their roles
 npx plinksynth note bass-acid C2 --dur 0.3 -o acid.wav
 npx plinksynth song lofi -o lofi.wav             # a demo, or your own song.json
 npx plinksynth song my-song.json --loop -o loop.wav

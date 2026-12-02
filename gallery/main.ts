@@ -4,6 +4,7 @@ import {
   DEMOS,
   PRESETS,
   hold,
+  kits,
   loadSong,
   playBuffer,
   playNote,
@@ -102,14 +103,19 @@ const stop = () => {
   stopAll();
 };
 const cache = new Map<string, AudioBuffer>();
-const songList = $("song-list");
+const songList = $("song-list"),
+  GROUPS = { classic: "Classics", dance: "Dance", hiphop: "Hip-hop", retro: "Retro", acoustic: "Acoustic & soundtrack" };
+let lastGroup = "";
 for (const d of DEMOS) {
+  if (d.group != lastGroup) songList.append(el("h3", "group", GROUPS[(lastGroup = d.group)]));
+  const k = kits[d.name];
   const card = el("div", "song"),
     btn = el("button", "primary", "▶"),
     bar = el("div", "bar"),
     fill = el("div", "fill");
   bar.append(fill);
-  card.append(btn, el("b", "", d.name), el("span", "", `${d.song.bpm} bpm · ${d.desc}`), bar);
+  const roles = el("small", "roles", k ? Object.entries(k.roles).map(([r, p]) => `@${r} ${p}`).join(" · ") : "");
+  card.append(btn, el("b", "", d.name), el("span", "", `${k?.bpm ?? d.song.bpm ?? 120} bpm · ${d.desc}`), roles, bar);
   btn.onclick = async () => {
     if (btn.textContent == "■") return stop(), (btn.textContent = "▶");
     stop();

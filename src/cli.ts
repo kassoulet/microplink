@@ -2,13 +2,14 @@
 /** plinksynth CLI: list presets, render notes and songs to WAV, export a whole sample pack. */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { CATEGORIES, DEMOS, PRESETS, patch, renderNote, renderSong, song, songLength, wav } from "./index.ts";
+import { CATEGORIES, DEMOS, KITS, PRESETS, patch, renderNote, renderSong, song, songLength, wav, withKit } from "./index.ts";
 import type { Patch, Song } from "./core/types.ts";
 
 const HELP = `plinksynth: music as code
 
   plinksynth list [category]                 presets (drums, bass, lead, pad, keys, fx)
   plinksynth demos                           demo songs
+  plinksynth kits [name]                     style kits: which preset plays each @role
   plinksynth note <preset|file.json> [note]  render one note        -o out.wav  --dur 0.5  --vel 0.8
   plinksynth song <demo|file.json>           render a song          -o out.wav  --loop  --seed 0
   plinksynth export <dir>                    every preset (C notes) and demo as WAV files
@@ -64,7 +65,13 @@ try {
       for (const p of PRESETS.filter((p) => p.cat == cat)) console.log(`  ${p.name.padEnd(18)} ${p.desc}  [${p.tags.join(" ")}]`);
     }
   } else if (cmd == "demos") {
-    for (const d of DEMOS) console.log(`  ${d.name.padEnd(10)} ${String(d.song.bpm ?? 120).padStart(3)} bpm  ${songLength(d.song).toFixed(1).padStart(5)} s  ${d.desc}`);
+    for (const d of DEMOS) console.log(`  ${d.name.padEnd(12)} ${String(withKit(d.song).bpm ?? 120).padStart(3)} bpm  ${songLength(d.song).toFixed(1).padStart(5)} s  ${d.desc}`);
+  } else if (cmd == "kits") {
+    for (const k of KITS) {
+      if (a && a != k.name) continue;
+      console.log(`\n${k.name}  (${k.bpm} bpm${k.swing ? `, swing ${k.swing}` : ""})  ${k.desc}`);
+      console.log("  " + Object.entries(k.roles).map(([r, p]) => `@${r}=${p}`).join("  "));
+    }
   } else if (cmd == "note") {
     if (!a) fail("which preset? e.g. plinksynth note bass-acid C2");
     const x = renderNote(patchArg(a), b, +(flags.dur || 0.5), { sampleRate: rate, vel: flags.vel ? +flags.vel : undefined });
