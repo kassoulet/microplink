@@ -1,0 +1,91 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: prek checks and commit messages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install prek
+      - name: prek (hygiene, typecheck, preset levels)
+        run: prek run --all-files --show-diff-on-failure
+      - name: No co-author trailers in pushed commits
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ -n "$BASE" ]; then range="$BASE..$HEAD"
+          elif [ -n "$BEFORE" ] && ! echo "$BEFORE" | grep -qE '^0+$' && git cat-file -e "$BEFORE" 2>/dev/null; then range="$BEFORE..$HEAD"
+          else range="$HEAD"; fi
+          echo "checking $range"
+          for c in $(git rev-list "$range"); do
+            git log -1 --format=%B "$c" > "$RUNNER_TEMP/msg"
+            scripts/hooks/no-coauthors.sh "$RUNNER_TEMP/msg" || { echo "::error::commit $c has a co-author trailer"; exit 1; }
+          done
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run gallery
+      - name: CLI smoke test
+        run: |
+          node dist/cli.js list bass
+          node dist/cli.js kits trap
+          node dist/cli.js note bass-acid C2 --dur 0.3 -o acid.wav
+          node dist/cli.js song chiptune --rate 22050 -o chiptune.wav
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest'
+        with:
+          name: dist
+          path: dist
+
+  node18:
+    name: built package on Node 18
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: CLI and ESM import on Node 18
+        run: |
+          node dist/cli.js demos
+          node dist/cli.js song lofi --rate 22050 -o lofi.wav
+          node --input-type=module -e 'import("./dist/index.js").then((m) => { const s = m.renderSong("trap", { sampleRate: 8000 }); if (!(s.left.length > 8000)) process.exit(1); console.log("ok", s.left.length); })'
