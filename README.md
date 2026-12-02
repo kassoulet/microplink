@@ -1,4 +1,4 @@
-# plinksynth
+# microplink
 
 **Music as code.** Drums, basses, leads, pads and keys for 18 styles, from chiptune, lofi and techno to trap, disco, jazz and cinematic,
 plus a tiny text sequencer. Every instrument is a few readable numbers; every song is a few lines of
@@ -8,14 +8,14 @@ from Node.
 The sibling of [plinkfx](https://github.com/maximilianfeix/plinkfx) (game sound effects as code), built for music.
 
 ```js
-import { playSong, playNote } from "plinksynth";
+import { playSong, playNote } from "microplink";
 
 playSong("lofi", { loop: true }); // one of the 18 demo songs
 playNote("bass-acid", "C2", { dur: 0.25 });
 ```
 
 ```js
-import { playSong } from "plinksynth";
+import { playSong } from "microplink";
 
 playSong({
   bpm: 124,
@@ -82,7 +82,7 @@ playSong({
 | `game-battle` | 160 | Game battle theme: string ostinato, march snare, timpani, brass |
 
 Roles: `@kick` `@snare` `@clap` `@ghost` `@hat` `@hatOpen` `@perc` `@cymbal` `@bass` `@chords` `@keys` `@lead`
-`@arp` `@pad` `@fx` (each kit fills the ones that fit its style; `npx plinksynth kits` lists them). The song's own
+`@arp` `@pad` `@fx` (each kit fills the ones that fit its style; `npx microplink kits` lists them). The song's own
 fields override the kit's (`bpm`, `swing`, `verb`, `lofi`...), and the sidechain can name a role:
 `sidechain: { track: "@kick" }`. The demos live in [src/songs/](src/songs/), the kits in [src/kits/index.ts](src/kits/index.ts).
 
@@ -170,7 +170,7 @@ gallery's editor: paste a patch object in place of a preset name.
 Rendering happens up front (deterministic, so it sounds the same everywhere), then plays as an AudioBuffer.
 
 ```js
-import { loadSong, playBuffer, unlockAudio } from "plinksynth";
+import { loadSong, playBuffer, unlockAudio } from "microplink";
 
 unlockAudio(); // browsers start audio after the first click or key press
 const music = await loadSong("chiptune", { loop: true, onProgress: (p) => bar.style.width = p * 100 + "%" });
@@ -182,18 +182,18 @@ voice.stop(1); // fade out over a second
 `loadSong` and `renderSongAsync` work in time slices so the page never freezes; `renderSong` is the
 synchronous version. Everything is safe to import on the server.
 
-The engine alone, without presets or demos: `import { renderSong, playNote } from "plinksynth/core"` with patch objects.
+The engine alone, without presets or demos: `import { renderSong, playNote } from "microplink/core"` with patch objects.
 
 ## CLI
 
 ```bash
-npx plinksynth list [bass]                       # presets (by category)
-npx plinksynth demos                             # demo songs
-npx plinksynth kits [trap]                       # style kits and their roles
-npx plinksynth note bass-acid C2 --dur 0.3 -o acid.wav
-npx plinksynth song lofi -o lofi.wav             # a demo, or your own song.json
-npx plinksynth song my-song.json --loop -o loop.wav
-npx plinksynth export pack/                      # every preset (C notes per octave) and every demo, as WAV
+npx microplink list [bass]                       # presets (by category)
+npx microplink demos                             # demo songs
+npx microplink kits [trap]                       # style kits and their roles
+npx microplink note bass-acid C2 --dur 0.3 -o acid.wav
+npx microplink song lofi -o lofi.wav             # a demo, or your own song.json
+npx microplink song my-song.json --loop -o loop.wav
+npx microplink export pack/                      # every preset (C notes per octave) and every demo, as WAV
 ```
 
 ## Develop

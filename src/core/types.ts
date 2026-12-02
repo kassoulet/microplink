@@ -1,5 +1,5 @@
 /**
- * plinksynth data model. Everything is plain data (JSON-friendly): a Patch is an instrument,
+ * microplink data model. Everything is plain data (JSON-friendly): a Patch is an instrument,
  * a Song is tempo + tracks of text patterns. Times are in seconds unless stated, frequencies in Hz.
  */
 
@@ -252,7 +252,7 @@ export interface Song {
   tracks: Track[];
   /**
    * A style kit ("trap", "house", ...): tracks can then use `@kick`, `@bass`, `@chords` ... as patches, and
-   * bpm, swing and effects default to the kit's. Resolved by the full "plinksynth" package, not by core.
+   * bpm, swing and effects default to the kit's. Resolved by the full "microplink" package, not by core.
    */
   kit?: string;
   /** Reverb: [size 0..1, damping 0..1]. Default [0.6, 0.5]. */

@@ -1,25 +1,25 @@
 #!/usr/bin/env node
-/** plinksynth CLI: list presets, render notes and songs to WAV, export a whole sample pack. */
+/** microplink CLI: list presets, render notes and songs to WAV, export a whole sample pack. */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { CATEGORIES, DEMOS, KITS, PRESETS, patch, renderNote, renderSong, song, songLength, wav, withKit } from "./index.ts";
 import type { Patch, Song } from "./core/types.ts";
 
-const HELP = `plinksynth: music as code
+const HELP = `microplink: music as code
 
-  plinksynth list [category]                 presets (drums, bass, lead, pad, keys, fx)
-  plinksynth demos                           demo songs
-  plinksynth kits [name]                     style kits: which preset plays each @role
-  plinksynth note <preset|file.json> [note]  render one note        -o out.wav  --dur 0.5  --vel 0.8
-  plinksynth song <demo|file.json>           render a song          -o out.wav  --loop  --seed 0
-  plinksynth export <dir>                    every preset (C notes) and demo as WAV files
+  microplink list [category]                 presets (drums, bass, lead, pad, keys, fx)
+  microplink demos                           demo songs
+  microplink kits [name]                     style kits: which preset plays each @role
+  microplink note <preset|file.json> [note]  render one note        -o out.wav  --dur 0.5  --vel 0.8
+  microplink song <demo|file.json>           render a song          -o out.wav  --loop  --seed 0
+  microplink export <dir>                    every preset (C notes) and demo as WAV files
 
   options: --rate 44100 (sample rate)
 
   examples:
-    plinksynth note bass-acid C2 --dur 0.3 -o acid.wav
-    plinksynth song lofi -o lofi.wav
-    plinksynth song my-song.json --loop -o loop.wav
+    microplink note bass-acid C2 --dur 0.3 -o acid.wav
+    microplink song lofi -o lofi.wav
+    microplink song my-song.json --loop -o loop.wav
 `;
 
 const args = process.argv.slice(2),
@@ -36,7 +36,7 @@ for (let i = 0; i < args.length; i++) {
 }
 const rate = +(flags.rate || 44100),
   fail = (m: string): never => {
-    console.error(`plinksynth: ${m}`);
+    console.error(`microplink: ${m}`);
     process.exit(1);
   };
 
@@ -73,18 +73,18 @@ try {
       console.log("  " + Object.entries(k.roles).map(([r, p]) => `@${r}=${p}`).join("  "));
     }
   } else if (cmd == "note") {
-    if (!a) fail("which preset? e.g. plinksynth note bass-acid C2");
+    if (!a) fail("which preset? e.g. microplink note bass-acid C2");
     const x = renderNote(patchArg(a), b, +(flags.dur || 0.5), { sampleRate: rate, vel: flags.vel ? +flags.vel : undefined });
     save(String(flags.o || `${a.replace(/\.json$/, "")}${b ? "-" + b : ""}.wav`), wav(x, rate));
   } else if (cmd == "song") {
-    if (!a) fail("which song? e.g. plinksynth song lofi");
+    if (!a) fail("which song? e.g. microplink song lofi");
     const s = songArg(a),
       t0 = performance.now(),
       out = renderSong(flags.loop ? { ...s, loop: true } : s, { sampleRate: rate, seed: +(flags.seed || 0) });
     console.log(`rendered ${(out.left.length / rate).toFixed(1)} s in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
     save(String(flags.o || `${a.replace(/\.json$/, "")}.wav`), wav(out));
   } else if (cmd == "export") {
-    const dir = a || "plinksynth-pack";
+    const dir = a || "microplink-pack";
     for (const p of PRESETS) {
       const d = join(dir, p.cat);
       mkdirSync(d, { recursive: true });
@@ -99,7 +99,7 @@ try {
     mkdirSync(join(dir, "songs"), { recursive: true });
     for (const d of DEMOS) writeFileSync(join(dir, "songs", `${d.name}.wav`), wav(renderSong(d.song, { sampleRate: rate })));
     console.log(`exported ${PRESETS.length} presets and ${DEMOS.length} songs to ${dir}/`);
-  } else fail(`unknown command "${cmd}". Run plinksynth --help`);
+  } else fail(`unknown command "${cmd}". Run microplink --help`);
 } catch (e: any) {
-  fail(String(e.message).replace(/^plinksynth: /, ""));
+  fail(String(e.message).replace(/^microplink: /, ""));
 }

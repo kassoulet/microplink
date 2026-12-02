@@ -1,12 +1,12 @@
 /**
- * plinksynth: music as code.
+ * microplink: music as code.
  *
- *   import { playSong, playNote } from "plinksynth";
+ *   import { playSong, playNote } from "microplink";
  *   playSong("lofi", { loop: true });
  *   playNote("bass-acid", "C2");
  *
- * Patches and songs are plain data. Importing from "plinksynth" includes every preset and demo song so
- * names work as strings; "plinksynth/core" is the engine alone (pass Patch objects).
+ * Patches and songs are plain data. Importing from "microplink" includes every preset and demo song so
+ * names work as strings; "microplink/core" is the engine alone (pass Patch objects).
  */
 import * as core from "./core/index.ts";
 import type { Patch, RenderOptions, Song } from "./core/types.ts";
@@ -45,22 +45,22 @@ const suggest = (name: string, all: string[]) => {
 /** A preset by name ("bass-acid"). */
 export function patch(name: string): Patch {
   const p = presets[name];
-  if (!p && name.startsWith("@")) throw new Error(`plinksynth: "${name}" is a kit role: set the song's kit, e.g. { kit: "techno", tracks: [...] }`);
-  if (!p) throw new Error(`plinksynth: no preset called "${name}"${suggest(name, Object.keys(presets))}`);
+  if (!p && name.startsWith("@")) throw new Error(`microplink: "${name}" is a kit role: set the song's kit, e.g. { kit: "techno", tracks: [...] }`);
+  if (!p) throw new Error(`microplink: no preset called "${name}"${suggest(name, Object.keys(presets))}`);
   return p;
 }
 
 /** A demo song by name ("lofi"). */
 export function song(name: string): Song {
   const s = demos[name];
-  if (!s) throw new Error(`plinksynth: no demo song called "${name}"${suggest(name, Object.keys(demos))}`);
+  if (!s) throw new Error(`microplink: no demo song called "${name}"${suggest(name, Object.keys(demos))}`);
   return s;
 }
 
 /** A style kit by name ("trap"): its roles, tempo and effect defaults. */
 export function kit(name: string): Kit {
   const k = kits[name];
-  if (!k) throw new Error(`plinksynth: no kit called "${name}"${suggest(name, Object.keys(kits))}`);
+  if (!k) throw new Error(`microplink: no kit called "${name}"${suggest(name, Object.keys(kits))}`);
   return k;
 }
 

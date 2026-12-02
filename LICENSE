@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 plinksynth contributors
+Copyright (c) 2026 microplink contributors
 Portions (PRNG, PolyBLEP, state-variable filter, reverb, limiter) adapted from plinkfx,
 Copyright (c) 2026 Maximilian Feix, MIT licensed: https://github.com/maximilianfeix/plinkfx
 

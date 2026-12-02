@@ -178,7 +178,7 @@ export const kits: Record<string, Kit> = Object.fromEntries(KITS.map((k) => [k.n
 export function applyKit(song: Song, k: Kit): Song {
   const role = (r: string) => {
     const p = k.roles[r.slice(1)];
-    if (!p) throw new Error(`plinksynth: kit "${k.name}" has no role "${r}" (roles: ${Object.keys(k.roles).map((x) => "@" + x).join(" ")})`);
+    if (!p) throw new Error(`microplink: kit "${k.name}" has no role "${r}" (roles: ${Object.keys(k.roles).map((x) => "@" + x).join(" ")})`);
     return p;
   };
   const out: Song = { ...k.song, bpm: k.bpm, ...(k.swing != null && { swing: k.swing }), ...song };
@@ -186,7 +186,7 @@ export function applyKit(song: Song, k: Kit): Song {
   if (sc && typeof sc.track == "string") {
     const i = song.tracks.findIndex((t) => t.patch == sc.track);
     // A kit default whose role the song does not use is dropped; a song's own bad reference is an error.
-    if (i < 0 && song.sidechain) throw new Error(`plinksynth: sidechain track "${sc.track}" is not a track patch in this song`);
+    if (i < 0 && song.sidechain) throw new Error(`microplink: sidechain track "${sc.track}" is not a track patch in this song`);
     out.sidechain = i < 0 ? undefined : { ...sc, track: i };
   }
   out.tracks = song.tracks.map((t) => (typeof t.patch == "string" && t.patch.startsWith("@") ? { ...t, patch: role(t.patch) } : t));

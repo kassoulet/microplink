@@ -1,4 +1,4 @@
-The presets and demo songs in plinksynth are dedicated to the public domain under CC0 1.0 Universal.
+The presets and demo songs in microplink are dedicated to the public domain under CC0 1.0 Universal.
 
 This covers the patch and song definitions (src/presets/*.ts, src/songs/*.ts) and every audio file
 rendered from them, by the gallery, the CLI or your own code. Use them in any project, commercial or not.

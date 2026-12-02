@@ -11,8 +11,8 @@ export type Resolve = (name: string) => Patch;
 const noResolve: Resolve = (n) => {
   throw new Error(
     n.startsWith("@")
-      ? `plinksynth: "${n}" is a kit role: import from "plinksynth" (not "plinksynth/core") and set the song's kit`
-      : `plinksynth: no patch called "${n}" (import from "plinksynth" for presets, or pass a Patch object)`,
+      ? `microplink: "${n}" is a kit role: import from "microplink" (not "microplink/core") and set the song's kit`
+      : `microplink: no patch called "${n}" (import from "microplink" for presets, or pass a Patch object)`,
   );
 };
 
@@ -20,7 +20,7 @@ const noResolve: Resolve = (n) => {
 export function renderNote(p: Patch, note: string | number = p.note ?? "C4", dur = 0.5, opts: RenderOptions & { vel?: number } = {}): Float32Array {
   const sr = opts.sampleRate || 44100,
     midi = midiOf(note);
-  if (Number.isNaN(midi)) throw new Error(`plinksynth: "${note}" is not a note`);
+  if (Number.isNaN(midi)) throw new Error(`microplink: "${note}" is not a note`);
   return renderVoice(p, [{ t: 0, midi, vel: opts.vel ?? VEL.normal }], dur, sr, opts.seed || 0);
 }
 

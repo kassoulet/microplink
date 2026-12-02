@@ -42,11 +42,11 @@ function token(tok: string, text: string, base: number, oct: number): Step {
     else if (part.includes(":")) notes.push(...chordOf(part, oct));
     else {
       const n = midiOf(part, oct);
-      if (Number.isNaN(n)) throw new Error(`plinksynth: can't read "${tok}" in pattern "${text}"`);
+      if (Number.isNaN(n)) throw new Error(`microplink: can't read "${tok}" in pattern "${text}"`);
       notes.push(n);
     }
   }
-  if (!notes.length) throw new Error(`plinksynth: unknown chord "${tok}" in pattern "${text}"`);
+  if (!notes.length) throw new Error(`microplink: unknown chord "${tok}" in pattern "${text}"`);
   const v = body == "X" ? VEL.accent : body == "o" ? VEL.ghost : vel;
   return { notes, vel: v, slide: suf.includes("~"), ratchet: Math.max(1, Math.min(16, ratchet)), hold: false };
 }

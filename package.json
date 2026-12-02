@@ -1,5 +1,5 @@
 {
-  "name": "plinksynth",
+  "name": "microplink",
   "version": "0.1.0",
   "description": "Music as code: drums, basses, leads, pads and keys for chiptune, lofi, techno and ambient, plus a tiny text sequencer. Deterministic synthesis, no samples, renders in the browser or to WAV.",
   "keywords": ["synth", "synthesizer", "music", "drum-machine", "sequencer", "chiptune", "lofi", "techno", "procedural-audio", "webaudio", "web-audio", "gamedev", "cc0", "typescript"],
@@ -13,7 +13,7 @@
     "./core": { "types": "./dist/core/index.d.ts", "default": "./dist/core.js" },
     "./package.json": "./package.json"
   },
-  "bin": { "plinksynth": "dist/cli.js" },
+  "bin": { "microplink": "dist/cli.js" },
   "files": ["dist", "LICENSE", "LICENSE-SOUNDS"],
   "engines": { "node": ">=18" },
   "scripts": {
